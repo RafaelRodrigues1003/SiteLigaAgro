@@ -1,0 +1,100 @@
+#about {
+    background: #0d360e;
+;
+}
+
+main{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    text-align: justify;
+}
+
+main pilares{ 
+     background-color: #a49292;
+     border-radius: 10px;
+     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+     margin: 10px;
+     padding: 20px;
+     text-align: justify;
+     width: 700px;
+}
+
+#caixa {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.pilares h2 {
+  color: goldenrod;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.pilares p {
+  font-size: 1.1rem;
+  color: white;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.missao-visao-valores {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: rgb(4, 67, 4);
+  border-radius: 15px;
+  padding: 30px 30px;
+  box-shadow: 0 4px 10px rgb(178, 178, 12);
+  text-align: left;
+  flex: 1 1 280px;
+  max-width: 340px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgb(178, 178, 12);
+}
+
+.card .icon {
+  font-size: 2.5rem;
+  background-color: var(--secondary);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* cores específicas */
+.missao .icon {
+  background-color: var(--primary);
+}
+
+.visao .icon {
+  background-color: var(--primary);
+}
+
+.valores .icon {
+  background-color: var(--primary);
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: goldenrod;
+}
+
+.card p {
+  color: white;
+  font-size: 1rem;
+  line-height: 1.5;
+}
