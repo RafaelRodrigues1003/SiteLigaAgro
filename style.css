@@ -1,52 +1,149 @@
-
-/* Cores Usadas no Site */
+/* ===== Variáveis de Cor ===== */
 :root {
     --primary: #104911;
     --secondary: #548c2f;
-    --color-neutral-0: #0e0c0c;
-    --color-neutral-10: #171717;
-    --color-neutral-30: #a8a29e;
-    --color-neutral-40: #f5f5f5;
-
+    --gold: goldenrod;
+    --dark-bg: #0d360e;
 }
 
-/* Seletor Universal do HTML*/
-* {
+/* ===== Reset ===== */
+*, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-    letter-spacing: 1px;
-
 }
 
-/* Corpo do Site */
-body{
-    font-family: "Poppins", Arial, sans-serif;
+/* ===== Base ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
     overflow-x: hidden;
+    color: white;
+    background: var(--dark-bg);
 }
 
-/* Seções do Site */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ===== Seções ===== */
 section {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2rem;
-    color: white;
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-section.active{
+section.active {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Reponsividade do Site */
+/* ===== Efeito Digitando ===== */
+.typed-text {
+    color: #7ecb7f;
+}
 
-/* Tablets e telas médias */
+.cursor {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.7);
+    animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+/* ===== Botão do menu mobile ===== */
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 1.7rem;
+    cursor: pointer;
+    display: none;
+    color: var(--primary);
+    padding: 4px 8px;
+    line-height: 1;
+}
+
+.menu-btn .close-icon {
+    display: none;
+    font-size: 1.3rem;
+}
+
+.menu-btn.open .menu-icon {
+    display: none;
+}
+
+.menu-btn.open .close-icon {
+    display: inline;
+}
+
+/* ===== Overlay do menu mobile ===== */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+}
+
+.menu-overlay.open {
+    display: block;
+}
+
+/* ===== Responsivo – Menu ===== */
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    header nav ul {
+        display: none;
+        flex-direction: column;
+        background: white;
+        width: 78%;
+        max-width: 300px;
+        padding: 28px 24px;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100%;
+        box-shadow: -4px 0 24px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        transition: right 0.3s ease;
+        gap: 4px;
+    }
+
+    header nav ul.open {
+        display: flex;
+        right: 0;
+    }
+
+    header ul li {
+        margin: 0;
+        text-align: left;
+    }
+
+    header ul li a {
+        font-size: 1.05rem;
+        padding: 12px 0;
+        display: block;
+        border-bottom: 1px solid #e8f5e9;
+        color: var(--primary) !important;
+        background: none !important;
+    }
+}
+
+/* ===== Responsivo – Footer ===== */
 @media (max-width: 1024px) {
     #footer_content {
         grid-template-columns: repeat(2, 1fr);
@@ -56,17 +153,17 @@ section.active{
     #footer_social_media {
         justify-content: center;
     }
+
+    .footer-logo {
+        margin: 0 auto 12px;
+    }
 }
 
-/* Celulares */
 @media (max-width: 600px) {
     #footer_content {
         grid-template-columns: 1fr;
+        padding: 2rem;
         text-align: center;
-    }
-
-    #footer_contacts {
-        margin-bottom: 1.5rem;
     }
 
     .footer-list {
@@ -76,61 +173,8 @@ section.active{
     #footer_social_media {
         justify-content: center;
     }
-}
 
-
-/* Links */
-a {
-    color: black;
-}
-
-/* Efeito JS Digitando na Página HOME */
-.typed-text{
-    color: var(--primary);
-}
-
-/* Responsividade do Site pt2 */
-.menu-btn {
-    background: none;
-    border: none;
-    font-size: 2rem;
-    cursor: pointer;
-    display: none; /* aparece só no mobile */
-}
-
-@media (max-width: 768px) {
-
-    header .flex {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    /* Mostra o botão no mobile */
-    .menu-btn {
-        display: block;
-    }
-
-    /* Esconde o menu por padrão */
-    header nav ul {
-        display: none;
-        flex-direction: column;
-        background: white;
-        width: 100%;
-        padding: 10px;
-        position: absolute;
-        top: 70px; /* abaixo do header */
-        left: 0;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-
-    /* Quando o menu estiver aberto */
-    header nav ul.open {
-        display: flex;
-    }
-
-    header ul li {
-        margin: 10px 0;
-        text-align: center;
+    #footer_copy {
+        justify-content: center;
     }
 }

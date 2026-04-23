@@ -1,172 +1,142 @@
-/* ====== Contact section (novo) ====== */
-/* Remove/override o min-height 100vh aplicado globalmente às sections */
 #contact {
-  min-height: auto;                 /* não ocupa a tela inteira */
-  padding: 60px 8%;                 /* altura menor e espaçamento lateral */
-  background: #0d360e;
-  color: #042a13;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    min-height: auto;
+    padding: 80px 8%;
+    background: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-#contact {
-  scroll-margin-top: 260px; /* valor que centraliza melhor */
-}
-
-/* Container interno centralizado (mantém a largura do .container se quiser) */
 .contact-wrap {
-  width: 100%;
-  max-width: 1100px; /* controla largura total do bloco */
-  margin: 0 auto;
-  display: flex;
-  gap: 40px;
-  align-items: center;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    gap: 60px;
+    align-items: center;
 }
 
-/* Coluna da esquerda (título) */
 .contact-left {
-  flex: 0 0 32%; /* ocupa ~1/3 */
+    flex: 0 0 30%;
 }
 
 .contact-left h2 {
-  font-size: 2.2rem;
-  line-height: 1.05;
-  color: goldenrod;
-  margin: 0;
-  font-weight: 600;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: -0.3px;
 }
 
-/* Coluna da direita (itens e redes sociais) */
 .contact-right {
-  flex: 1; /* ocupa o restante */
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Cada item de contato (maior compactação) */
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background-color: #eafbea;
-  border-radius: 12px;
-  padding: 10px 14px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-  border: 1px solid rgba(10,150,60,0.08);
-}
-
-/* Ícone do item */
-.contact-icon {
-  background-color: #0aa24a;
-  color: white;
-  min-width: 44px;
-  height: 44px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 10px;
-  font-size: 1.2rem;
-}
-
-/* Texto do item */
-.contact-text h4 {
-  margin: 0;
-  font-size: 0.95rem;
-  color: #0b3e20;
-  font-weight: 600;
-}
-
-.contact-text p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #07261a;
-}
-
-/* Caixa das redes sociais (estilo parecido com exemplo verde) */
-.social-box {
-  margin-top: 8px;
-  padding: 18px;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #0fa03c, #0a6f2a);
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
-}
-
-/* Ícones dentro do social-box */
-.social-box .social-icons {
-  display: flex;
-  gap: 12px;
-}
-
-.social-box .social-icons a {
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.12);
-  align-items: center;
-  justify-content: center;
-  color: white;
-  text-decoration: none;
-  font-size: 1.1rem;
-}
-
-/* Responsivo: empilha em telas pequenas */
-@media (max-width: 900px) {
-  .contact-wrap {
+    flex: 1;
+    display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-  }
-
-  .contact-left {
-    text-align: left;
-    flex: none;
-  }
-
-  .contact-left h2 {
-    font-size: 1.6rem;
-  }
-}
-.social-box .social-icons:hover{
-    opacity: 0.8;
-
+    gap: 12px;
 }
 
-.social-box .social-icons a {
-  transition: 0.25s ease-in-out;
-}
-
-.social-box .social-icons a:hover {
-  background: rgba(255,255,255,0.25);
-  transform: translateY(-3px);
-}
-
-.social-box .social-icons a:hover {
-  background: rgba(255,255,255,0.25);
-  transform: translateY(-3px) scale(1.08);
-}
-
-
-.contact-link {
-  color: #064d25;
-  text-decoration: none;
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-
-.contact-link:hover {
-  text-decoration: underline;
-  opacity: 0.9;
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.93);
+    border-radius: 12px;
+    padding: 13px 18px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .contact-item:hover {
-  transform: translateY(-2px);
-  transition: 0.2s ease-in-out;
-  box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+}
+
+.contact-icon {
+    background-color: #0aa24a;
+    color: white;
+    min-width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.contact-text h4 {
+    margin: 0 0 2px;
+    font-size: 0.78rem;
+    color: #0b3e20;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.contact-link {
+    color: #064d25;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.contact-link:hover {
+    color: #0aa24a;
+}
+
+.social-box {
+    margin-top: 4px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #0fa03c, #0a6f2a);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.social-box strong {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.social-box .social-icons a {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+    transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.social-box .social-icons a:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+    .contact-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .contact-left {
+        flex: none;
+    }
+
+    .contact-left h2 {
+        font-size: 1.8rem;
+    }
 }
